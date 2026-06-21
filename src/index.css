@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+@theme {
+  --font-sans: "Poppins", "Inter", sans-serif;
+  --font-display: "Montserrat", "Poppins", sans-serif;
+  
+  --color-navy-deep: #0A2342;
+  --color-navy-mid: #14355E;
+  --color-navy-light: #1E467A;
+  --color-gold-deep: #B5932A;
+  --color-gold-main: #D4AF37;
+  --color-gold-light: #F1D475;
+  --color-gold-pale: #FBF4D9;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
+/* Custom scrollbar to match our premium aesthetic */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A234208;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #081a33;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0A234230;
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #D4AF3730;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0A234260;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #D4AF3760;
+}
+
+/* Smooth fade reveal utility classes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Financial candlestick animations */
+@keyframes candlestickFloat {
+  0%, 100% {
+    transform: translateY(0px) scaleY(1);
+  }
+  50% {
+    transform: translateY(-8px) scaleY(1.05);
+  }
+}
+
+.animate-candlestick {
+  animation: candlestickFloat 6s ease-in-out infinite;
+}
+
+/* Glowing background effects */
+.glow-effect {
+  position: relative;
+}
+
+.glow-effect::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.15);
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+  pointer-events: none;
+}
+
+.glow-effect:hover::after {
+  opacity: 1;
+}
+
+/* Subtle gold gradient text */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #D4AF37 0%, #F1D475 50%, #B5932A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Glassmorphism utility classes */
+.glass-panel-light {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(10, 35, 66, 0.06);
+}
+
+.glass-panel-dark {
+  background: rgba(10, 35, 66, 0.4);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 55, 0.1);
+}
+
